@@ -4,15 +4,29 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.0",
+    "argon2-cffi>=25.1.0",
+    "alembic>=1.16.0",
+    "email-validator>=2.2.0",
+    "google-genai>=1.0.0",
+    "PyJWT>=2.10.0",
     "psycopg[binary]>=3.3.9",
+    "pymupdf>=2.2",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "sqlalchemy>=2.1.9",
     "uvicorn>=0.54.0",
+    "pgvector>=0.5.1",
 ]
 [tool.ruff.lint]
 ignore = ["B008"]
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
+    "pytest>=8.3.0",
+    "httpx>=0.28.0",
 ]
